@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelExplore - Your Adventure Awaits</title>
+    
+    <!-- CDN Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script>
+        // Fallback for jsPDF if CDN fails
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!window.jspdf && !window.jsPDF) {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                script.async = true;
+                document.head.appendChild(script);
+            }
+        });
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Enhanced Navigation -->
+    <nav id="mainNav" class="nav-hidden fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="nav-blur backdrop-blur-md bg-white/80 shadow-lg border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3 cursor-pointer logo-bounce" id="navLogo">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-blue-600 rounded-full blur-lg opacity-50 animate-pulse"></div>
+                            <div class="relative bg-gradient-to-br from-blue-600 to-purple-600 p-2.5 rounded-full">
+                                <i data-lucide="plane" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            TravelExplore
+                        </span>
+                    </div>
+                    
+                    <!-- Navigation Links -->
+                    <div class="hidden md:flex items-center space-x-2">
+                        <button id="navDiscover" class="nav-btn group px-5 py-2 rounded-xl text-gray-700 font-medium transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-500 hover:text-white hover:shadow-lg hover:scale-105">
+                            <span class="flex items-center space-x-2">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                                <span>Discover</span>
+                            </span>
+                        </button>
+                        <button id="navDashboard" class="nav-btn group px-5 py-2 rounded-xl text-gray-700 font-medium transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-500 hover:text-white hover:shadow-lg hover:scale-105">
+                            <span class="flex items-center space-x-2">
+                                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                                <span>My Bookings</span>
+                            </span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu (shown when logged in) -->
+                    <div id="navUserSection" class="flex items-center space-x-3" style="display: none;">
+                        <div class="hidden md:flex items-center space-x-3 px-3 py-1.5 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl">
+                            <div class="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="user" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span id="userGreeting" class="text-sm font-semibold text-gray-700"></span>
+                        </div>
+                        <button id="logoutBtn" class="group px-4 py-2 rounded-xl bg-gradient-to-r from-red-500 to-pink-500 text-white font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center space-x-2">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+
+                    <!-- Guest Menu (shown when not logged in) -->
+                    <div id="navGuestSection" class="flex items-center space-x-3" style="display: none;">
+                        <div class="hidden md:flex items-center px-3 py-1.5 bg-yellow-50 border border-yellow-200 rounded-xl">
+                            <i data-lucide="eye" class="w-4 h-4 text-yellow-600 mr-2"></i>
+                            <span class="text-sm font-semibold text-yellow-700">Browsing as Guest</span>
+                        </div>
+                        <button id="navLoginBtn" class="group px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center space-x-2">
+                            <i data-lucide="log-in" class="w-4 h-4"></i>
+                            <span>Sign In</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main id="mainContainer" class="main-container transition-all duration-500">
+        <!-- Content will be dynamically loaded here -->
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <i data-lucide="plane" class="w-8 h-8 text-blue-600 spinner-icon"></i>
+        </div>
+    </div>
+
+<!-- Toast Notification - Fixed Position -->
+<div id="toastContainer" class="fixed top-24 right-6 z-[10000] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/app.js"></script>
+    
+    <!-- Error Handler -->
+    <script>
+        window.addEventListener('error', (e) => {
+            console.error('Global Error:', e.error);
+            document.body.innerHTML = '<div style="color: red; padding: 20px; font-family: monospace;"><h2>Error Loading Application</h2><p>' + (e.error?.message || e.message) + '</p><p>Check browser console for details</p></div>';
+        });
+        
+        window.addEventListener('unhandledrejection', (e) => {
+            console.error('Unhandled Promise Rejection:', e.reason);
+            document.body.innerHTML = '<div style="color: red; padding: 20px; font-family: monospace;"><h2>Error Loading Application</h2><p>' + (e.reason?.message || e.reason) + '</p><p>Check browser console for details</p></div>';
+        });
+    </script>
+</body>
+</html>

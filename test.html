@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelExplore - Test</title>
+</head>
+<body>
+    <h1>Testing Travel Agency App</h1>
+    <div id="status">Loading...</div>
+    
+    <script type="module">
+        console.log('Test script loaded');
+        
+        try {
+            console.log('About to import Router');
+            import { Router } from './js/router.js';
+            
+            console.log('Router imported successfully');
+            document.getElementById('status').innerHTML = 'Router imported successfully!';
+        } catch (error) {
+            console.error('Error importing Router:', error);
+            document.getElementById('status').innerHTML = `Error: ${error.message}`;
+        }
+    </script>
+</body>
+</html>
